@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>慢遊臺南｜府城推薦旅遊景點指南</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Serif TC & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF6F0',
+            brick: '#A63A2B',
+            brickDark: '#872D21',
+            amberGold: '#D49A3A',
+            ink: '#2C2420',
+            inkMuted: '#63564F',
+            sand: '#EFE7DC'
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'serif'],
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF6F0;
+      color: #2C2420;
+      background-image: radial-gradient(rgba(166, 58, 43, 0.04) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+    .card-hover {
+      transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.3s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 25px -5px rgba(44, 36, 32, 0.1), 0 10px 10px -5px rgba(44, 36, 32, 0.04);
+    }
+    .heart-pop {
+      animation: pop 0.35s ease;
+    }
+    @keyframes pop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.3); }
+      100% { transform: scale(1); }
+    }
+    /* Custom scrollbar for drawer */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF6F0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D49A3A;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- 1. 頂部導覽列 -->
+  <header class="sticky top-0 z-40 bg-paper/90 backdrop-blur-md border-b border-ink/10 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-lg bg-brick text-paper flex items-center justify-center shadow-sm group-hover:bg-brickDark transition-colors">
+          <!-- 府城牌坊意象 SVG -->
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M4 10l2-5h12l2 5M6 10v9m12-9v9M10 10v9m4-9v9M2 19h20"/>
+          </svg>
+        </div>
+        <span class="font-serif font-bold text-xl tracking-wider text-brick">慢遊臺南</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-ink/80">
+        <a href="#attractions" class="hover:text-brick transition-colors">必去景點</a>
+        <a href="#closures" class="hover:text-brick transition-colors">公休提醒</a>
+        <a href="#routes" class="hover:text-brick transition-colors">推薦路線</a>
+      </nav>
+
+      <!-- 手機版與電腦版皆顯示的收藏按鈕 -->
+      <button id="headerFavBtn" class="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-sand hover:bg-brick hover:text-paper text-ink text-sm font-medium transition-colors border border-ink/10">
+        <svg class="w-4 h-4 text-brick group-hover:text-paper" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        <span class="hidden sm:inline">我的清單</span>
+        <span id="headerFavCount" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-brick text-paper text-xs font-bold">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 2. 首屏 Hero 區塊 -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-[#8E2F23] via-[#A63A2B] to-[#C25A34] text-paper py-20 sm:py-28 lg:py-32">
+    <!-- 背景幾何裝飾紋理 -->
+    <div class="absolute inset-0 opacity-10 pointer-events-none">
+      <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="tilePattern" width="60" height="60" patternUnits="userSpaceOnUse">
+            <path d="M30 0L60 30L30 60L0 30Z" fill="none" stroke="#FAF6F0" stroke-width="1"/>
+            <circle cx="30" cy="30" r="4" fill="#FAF6F0"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#tilePattern)"/>
+      </svg>
+    </div>
+
+    <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="inline-block px-4 py-1.5 rounded-full bg-amberGold/20 border border-amberGold/40 text-[#FFE8B6] text-xs sm:text-sm font-medium tracking-widest mb-6">
+        府城慢遊指南・TAINAN TRAVEL
+      </span>
+      <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-wide mb-6 drop-shadow-sm">
+        走進四百年府城，<br class="sm:hidden">品味慢活時光
+      </h1>
+      <p class="max-w-2xl mx-auto text-base sm:text-lg text-paper/90 leading-relaxed mb-10">
+        從紅磚古蹟的光影交錯、老街燈火的懷舊情懷，到海線鹽田的絕美夕陽。<br class="hidden sm:inline">
+        精選 8 大臺南必訪景點與私房路線，陪您展開一場溫暖的府城旅行。
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#attractions" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-amberGold hover:bg-[#c28a2e] text-ink font-bold shadow-lg transition-all transform hover:-translate-y-0.5">
+          探索必去景點
+        </a>
+        <a href="#routes" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-paper/10 hover:bg-paper/20 border border-paper/40 text-paper font-medium transition-all">
+          查看一日遊路線
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 互動式景點分類篩選與搜尋區 -->
+  <main id="attractions" class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ink mb-3">精選必去景點</h2>
+      <div class="w-16 h-1 bg-amberGold mx-auto rounded-full mb-4"></div>
+      <p class="text-inkMuted text-sm sm:text-base">依照旅遊主題篩選或輸入關鍵字搜尋，點擊愛心即可將景點加入您的專屬清單。</p>
+    </div>
+
+    <!-- 搜尋列與分類按鈕 -->
+    <div class="flex flex-col lg:flex-row items-center justify-between gap-4 mb-10 bg-white/70 p-4 rounded-2xl border border-ink/10 shadow-sm">
+      <!-- 分類篩選按鈕 -->
+      <div id="categoryFilters" class="flex flex-wrap justify-center lg:justify-start gap-2 w-full lg:w-auto">
+        <button data-category="all" class="filter-btn active px-4 py-2 rounded-full text-sm font-medium transition-all bg-brick text-paper shadow-sm">
+          全部景點
+        </button>
+        <button data-category="古蹟文化" class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition-all bg-sand text-ink hover:bg-brick/10">
+          古蹟文化
+        </button>
+        <button data-category="海線夕陽" class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition-all bg-sand text-ink hover:bg-brick/10">
+          海線夕陽
+        </button>
+        <button data-category="藝術文創" class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition-all bg-sand text-ink hover:bg-brick/10">
+          藝術文創
+        </button>
+        <button data-category="生態親子" class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition-all bg-sand text-ink hover:bg-brick/10">
+          生態親子
+        </button>
+      </div>
+
+      <!-- 關鍵字搜尋框 -->
+      <div class="relative w-full lg:w-72">
+        <input type="text" id="searchInput" placeholder="搜尋景點名稱、區域或特色..." 
+          class="w-full pl-10 pr-4 py-2.5 rounded-full bg-paper border border-ink/20 text-sm focus:outline-none focus:border-brick focus:ring-2 focus:ring-brick/20 transition-all">
+        <svg class="w-4 h-4 text-inkMuted absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 105 11a6 6 0 0012 0z"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- 景點卡片網格 -->
+    <div id="attractionsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+      <!-- 由 JavaScript 動態渲染 -->
+    </div>
+
+    <!-- 搜尋無結果提示 -->
+    <div id="noResults" class="hidden text-center py-16 bg-white/50 rounded-2xl border border-dashed border-ink/20">
+      <svg class="w-12 h-12 mx-auto text-inkMuted/50 mb-3" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+      </svg>
+      <p class="text-inkMuted font-medium">找不到符合條件的景點，試試其他關鍵字吧！</p>
+      <button id="resetSearchBtn" class="mt-4 px-4 py-2 rounded-full bg-brick text-paper text-sm hover:bg-brickDark transition-colors">
+        重設篩選
+      </button>
+    </div>
+
+    <!-- 5. 實用旅遊資訊區塊（兩欄卡片） -->
+    <section class="mt-24 grid grid-cols-1 lg:grid-cols-2 gap-8">
+      
+      <!-- 左欄：各館公休日快速提醒 -->
+      <div id="closures" class="scroll-mt-24 bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-ink/10 flex flex-col">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-10 h-10 rounded-xl bg-brick/10 text-brick flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-serif text-2xl font-bold text-ink">各館公休日快速提醒</h3>
+            <p class="text-xs text-inkMuted">安排行程前先確認，避免撲空喔！</p>
+          </div>
+        </div>
+
+        <div class="space-y-4 flex-grow">
+          <!-- 週一休館 -->
+          <div class="p-4 rounded-2xl bg-[#FDF2F0] border border-brick/20">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-brick text-paper text-xs font-bold">週一休館</span>
+              <span class="text-xs text-brick/80 font-medium">建議改排安平古蹟或東郊路線</span>
+            </div>
+            <p class="text-sm text-ink leading-relaxed font-medium">
+              國立臺灣歷史博物館（臺史博）、臺南市美術館（南美館）、臺南國家美術館
+            </p>
+          </div>
+
+          <!-- 週三休館 -->
+          <div class="p-4 rounded-2xl bg-[#FCF6E8] border border-amberGold/30">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-amberGold text-ink text-xs font-bold">週三休館</span>
+              <span class="text-xs text-inkMuted font-medium">建議改排市區與海線夕陽</span>
+            </div>
+            <p class="text-sm text-ink leading-relaxed font-medium">
+              奇美博物館、左鎮化石園區、山上花園水道博物館、南瀛天文館
+            </p>
+          </div>
+
+          <!-- 每日開放 -->
+          <div class="p-4 rounded-2xl bg-[#F2F7F4] border border-emerald-700/20">
+            <div class="flex items-center gap-2 mb-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-700 text-paper text-xs font-bold">每日開放</span>
+              <span class="text-xs text-emerald-800 font-medium">全年無休好去處（除夕等特殊公告除外）</span>
+            </div>
+            <p class="text-sm text-ink leading-relaxed font-medium">
+              赤崁樓、安平古堡、安平樹屋、億載金城
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右欄：經典一日遊路線切換頁籤 -->
+      <div id="routes" class="scroll-mt-24 bg-white rounded-3xl p-6 sm:p-8 shadow-md border border-ink/10 flex flex-col">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-10 h-10 rounded-xl bg-amberGold/20 text-[#9A6A1C] flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-serif text-2xl font-bold text-ink">經典一日遊路線</h3>
+            <p class="text-xs text-inkMuted">依據出發日期切換最適合的府城行程</p>
+          </div>
+        </div>
+
+        <!-- Tab 按鈕 -->
+        <div class="flex flex-wrap gap-2 mb-6 border-b border-ink/10 pb-3" id="routeTabs">
+          <button data-route="classic" class="route-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-brick text-paper">
+            經典市區＋安平線
+          </button>
+          <button data-route="monday" class="route-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all bg-sand text-ink hover:bg-brick/10">
+            週一東郊博物館線
+          </button>
+          <button data-route="wednesday" class="route-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all bg-sand text-ink hover:bg-brick/10">
+            週三海線慢遊線
+          </button>
+        </div>
+
+        <!-- 路線時間軸內容 -->
+        <div id="routeContent" class="flex-grow">
+          <!-- 由 JavaScript 動態渲染 -->
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- 6. 頁尾 -->
+  <footer class="bg-ink text-paper/80 mt-12 py-10 border-t-4 border-brick">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <p class="font-serif text-lg font-bold text-paper mb-2 tracking-wider">慢遊臺南・府城旅遊指南</p>
+      <p class="text-xs sm:text-sm text-paper/60 mb-4">
+        ※ 貼心提醒：開放時間與票價請以各場館最新公告為準。
+      </p>
+      <p class="text-xs text-paper/40">&copy; 2026 慢遊臺南 Tainan Slow Travel. Designed for travelers who love history and slow living.</p>
+    </div>
+  </footer>
+
+  <!-- 4. 「我的收藏清單」浮動按鈕 -->
+  <button id="floatingFavBtn" class="fixed bottom-6 right-6 z-40 flex items-center gap-2 px-5 py-3.5 rounded-full bg-brick hover:bg-brickDark text-paper font-bold shadow-2xl transition-transform hover:scale-105 active:scale-95">
+    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+    </svg>
+    <span>我的收藏</span>
+    <span id="floatingFavCount" class="inline-flex items-center justify-center min-w-[22px] h-5.5 px-1.5 rounded-full bg-amberGold text-ink text-xs font-black">0</span>
+  </button>
+
+  <!-- 收藏清單側邊抽屜 (Drawer Modal) -->
+  <div id="favDrawerOverlay" class="fixed inset-0 z-50 bg-ink/50 backdrop-blur-sm hidden transition-opacity opacity-0">
+    <div id="favDrawerPanel" class="fixed right-0 top-0 bottom-0 w-full max-w-md bg-paper shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+      <div class="p-5 border-b border-ink/10 flex items-center justify-between bg-white">
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-brick" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          <h3 class="font-serif text-xl font-bold text-ink">我的收藏清單</h3>
+        </div>
+        <button id="closeDrawerBtn" class="p-2 rounded-full hover:bg-sand text-ink transition-colors" aria-label="關閉">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div id="favListContainer" class="flex-grow overflow-y-auto p-5 space-y-4">
+        <!-- 由 JavaScript 動態渲染 -->
+      </div>
+
+      <div class="p-4 border-t border-ink/10 bg-white flex items-center justify-between">
+        <span class="text-xs text-inkMuted">收藏資料會自動儲存在您的瀏覽器中</span>
+        <button id="clearAllFavBtn" class="text-xs text-brick hover:underline font-medium hidden">全部清空</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript 資料與互動邏輯 -->
+  <script>
+    // 8 個經典景點資料
+    const attractionsData = [
+      {
+        id: 'chihkan',
+        name: '赤崁樓',
+        district: '中西區',
+        category: '古蹟文化',
+        hours: '08:30–21:30',
+        ticket: '全票 70 元，半票 35 元',
+        address: '臺南市中西區民族路二段212號',
+        highlight: '荷蘭時期普羅民遮城遺址，院內有九座乾隆石龜御碑，夜晚點燈格外迷人。',
+        gradient: 'from-[#A63A2B] via-[#B84A39] to-[#D49A3A]',
+        icon: `<svg class="w-16 h-16 text-paper/90" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M4 10l2-4h12l2 4M6 10v8m12-8v8M9 10v8m6-8v8M2 18h20M7 6l5-3 5 3"/></svg>`
+      },
+      {
+        id: 'anping',
+        name: '安平古堡與安平樹屋',
+        district: '安平區',
+        category: '古蹟文化',
+        hours: '08:30–17:30',
+        ticket: '各全票 70 元，半票 35 元',
+        address: '臺南市安平區國勝路82號／古堡街108號',
+        highlight: '臺灣歷史起點，老榕樹氣根盤據倉庫的魔幻樹屋與熱蘭遮城紅磚殘跡。',
+        gradient: 'from-[#8A3B2B] via-[#5F6F52] to-[#3A4D39]',
+        icon: `<svg class="w-16 h-16 text-paper/90" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m0-12c-3 0-5 2-5 5m5-7c3 0 5 2 5 5M4 21h16M7 21v-4a2 2 0 012-2h6a2 2 0 012 2v4"/></svg>`
+      },
+      {
+        id: 'chimei',
+        name: '奇美博物館',
+        district: '仁德區',
+        category: '藝術文創',
+        hours: '09:30–17:30（週三休館）',
+        ticket: '全票 200 元，優惠票 150 元（台南市民免費）',
+        address: '臺南市仁德區文華路二段66號',
+        highlight: '歐風宮殿建築與阿波羅噴泉，館藏提琴、兵器與藝術精品。',
+        gradient: 'from-[#3B4E6B] via-[#586F8E] to-[#C8A96B]',
+        icon: `<svg class="w-16 h-16 text-paper/90" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M4 18h16M6 18v-7m4 7v-7m4 7v-7m4 7v-7M3 11l9-7 9 7H3z"/></svg>`
+      },
+      {
+        id: 'tamg',
+        name: '臺南國家美術館（原南美館2館）',
+        district: '中西區',
+        category: '藝術文創',
+        hours: '10:00–18:00，週六至 21:00（週一休館）',
+        ticket: '全票 160 元（兩館聯票）',
+        address: '臺南市中西區忠義路二段1號',
+        highlight: '普立茲克獎大師坂茂設計的純白五角形鳳凰花建築，光影極美。',
+        gradient: 'from-[#6C757D] via-[#8E9AAF] to-[#D4A373]',
+        icon: `<svg class="w-16 h-16 text-paper/90" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 6-3 10H7L4 9l8-6zm0 0v16M4 9h16"/></svg>`
+      },
+      {
+        id: 'sicao',
+        name: '四草綠色隧道',
+        district: '安南區',
+        category: '生態親子',
+        hours: '08:00–16:00',
+        ticket: '竹筏乘船收費',
+        address: '臺南市安南區大眾路360號',
+        highlight: '台版亞馬遜河紅樹林水道，可近距離觀察招潮蟹與彈塗魚。',
+        gradient: 'from-[#2D5A43] via-[#3E7A5B] to-[#74A57F]',
+        icon: `<svg class="w-16 h-16 text-paper/90" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 20c4-4 6-8 6-12a6 6 0 10-12 0c0 4 2 8 6 12zm0 0v-8m0 4l-3-2m3-1l3-2"/></svg>`
+      },
+      {
+        id: 'yuguang',
+        name: '漁光島',
+        district: '安平區',
+        category: '海線夕陽',
+        hours: '全天開放，建議 16:30–18:30',
+        ticket: '免費',
+        address: '臺南市安平區漁光路114號',
+        highlight: '離市區最近的獨立小島，穿過防風林便是月牙灣沙灘與夢幻落日。',
+        gradient: 'from-[#D46A43] via-[#E09145] to-[#2F5D62]',
+        icon: `<svg class="w-16 h-16 text-paper/90" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m6.364 1.636l-1.414 1.414M5.636 6.636L7.05 8.05M3 16c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0M7 13a5 5 0 0110 0"/></svg>`
+      },
+      {
+        id: 'jingzaijiao',
+        name: '井仔腳瓦盤鹽田',
+        district: '北門區',
+        category: '海線夕陽',
+        hours: '09:00–18:00',
+        ticket: '免費',
+        address: '臺南市北門區永華里64號',
+        highlight: '台灣現存最古老的瓦盤鹽田，夕陽倒映鹽田如天空之鏡，還可體驗挑鹽。',
+        gradient: 'from-[#C85A32] via-[#D49A3A] to-[#4A6B82]',
+        icon: `<svg class="w-16 h-16 text-paper/90" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 18l8-10 8 10H4zm8-10v10M2 20h20"/></svg>`
+      },
+      {
+        id: 'shennong',
+        name: '神農街',
+        district: '中西區',
+        category: '古蹟文化',
+        hours: '24 小時開放，店家多下午至晚間營業',
+        ticket: '免費',
+        address: '臺南市中西區神農街',
+        highlight: '保留五條港時期老屋窗櫺，夜晚紅燈籠亮起充滿懷舊氛圍。',
+        gradient: 'from-[#7A231D] via-[#A63A2B] to-[#C8822F]',
+        icon: `<svg class="w-16 h-16 text-paper/90" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2v3m0 14v3M7 9a5 5 0 0110 0v5a5 5 0 01-10 0V9zm0 2.5h10"/></svg>`
+      }
+    ];
+
+    // 經典一日遊路線資料
+    const routesData = {
+      classic: {
+        badge: '週二至週日適用',
+        stops: [
+          { time: '上午', title: '赤崁樓 ＆ 週邊小吃', desc: '欣賞荷蘭遺址與石龜御碑，步行品嚐府城傳統早餐或點心。' },
+          { time: '午後', title: '安平古堡與安平樹屋', desc: '探訪熱蘭遮城紅磚牆與榕樹倉庫奇景，順遊安平老街。' },
+          { time: '傍晚', title: '漁光島月牙灣', desc: '穿過防風林在沙灘迎接最美臺南落日。' },
+          { time: '夜晚', title: '神農街散步', desc: '欣賞點亮紅燈籠的五條港老街，感受懷舊夜色。' }
+        ]
+      },
+      monday: {
+        badge: '避開週一休館',
+        stops: [
+          { time: '上午', title: '奇美博物館', desc: '歐風宮殿與阿波羅噴泉拍照，沉浸於提琴與藝術典藏。' },
+          { time: '中午', title: '仁德／市區美食午餐', desc: '品嚐溫體牛肉湯或府城特色米糕。' },
+          { time: '午後', title: '安平古堡與安平樹屋', desc: '每日開放不踩雷，悠閒漫步歷史園區。' },
+          { time: '夜晚', title: '赤崁樓夜遊 ＆ 神農街', desc: '感受古蹟點燈與老街燈籠的雙重魅力。' }
+        ]
+      },
+      wednesday: {
+        badge: '避開週三休館',
+        stops: [
+          { time: '上午', title: '四草綠色隧道', desc: '搭乘竹筏穿梭紅樹林水道，近距離觀察生態。' },
+          { time: '午後', title: '臺南國家美術館', desc: '在純白鳳凰花建築內欣賞光影與當代藝術展。' },
+          { time: '傍晚', title: '井仔腳瓦盤鹽田', desc: '體驗挑鹽並拍攝如天空之鏡般的絕美夕陽。' },
+          { time: '夜晚', title: '北門／市區海鮮晚餐', desc: '用鮮甜海味為海線慢遊畫下完美句點。' }
+        ]
+      }
+    };
+
+    // 狀態管理
+    let currentCategory = 'all';
+    let searchQuery = '';
+    const STORAGE_KEY = 'tainan_guide_favorites';
+    let favorites = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+
+    // DOM 元素
+    const grid = document.getElementById('attractionsGrid');
+    const noResults = document.getElementById('noResults');
+    const searchInput = document.getElementById('searchInput');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const resetSearchBtn = document.getElementById('resetSearchBtn');
+    const headerFavCount = document.getElementById('headerFavCount');
+    const floatingFavCount = document.getElementById('floatingFavCount');
+    const favDrawerOverlay = document.getElementById('favDrawerOverlay');
+    const favDrawerPanel = document.getElementById('favDrawerPanel');
+    const favListContainer = document.getElementById('favListContainer');
+    const clearAllFavBtn = document.getElementById('clearAllFavBtn');
+    const routeTabs = document.querySelectorAll('.route-tab');
+    const routeContent = document.getElementById('routeContent');
+
+    // 儲存並更新收藏計數
+    function saveFavorites() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(favorites));
+      updateFavCounts();
+    }
+
+    function updateFavCounts() {
+      const count = favorites.length;
+      headerFavCount.textContent = count;
+      floatingFavCount.textContent = count;
+      if (count > 0) {
+        clearAllFavBtn.classList.remove('hidden');
+      } else {
+        clearAllFavBtn.classList.add('hidden');
+      }
+    }
+
+    // 切換收藏狀態
+    function toggleFavorite(id, btnElement = null) {
+      const index = favorites.indexOf(id);
+      if (index === -1) {
+        favorites.push(id);
+      } else {
+        favorites.splice(index, 1);
+      }
+      saveFavorites();
+      if (btnElement) {
+        btnElement.classList.remove('heart-pop');
+        void btnElement.offsetWidth; // trigger reflow
+        btnElement.classList.add('heart-pop');
+      }
+      renderAttractions();
+      renderFavDrawer();
+    }
+
+    // 渲染景點卡片
+    function renderAttractions() {
+      const query = searchQuery.trim().toLowerCase();
+      const filtered = attractionsData.filter(item => {
+        const matchCat = currentCategory === 'all' || item.category === currentCategory;
+        const matchQuery = !query || 
+          item.name.toLowerCase().includes(query) ||
+          item.district.toLowerCase().includes(query) ||
+          item.category.toLowerCase().includes(query) ||
+          item.highlight.toLowerCase().includes(query) ||
+          item.address.toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        noResults.classList.remove('hidden');
+        return;
+      }
+
+      noResults.classList.add('hidden');
+      grid.innerHTML = filtered.map(item => {
+        const isFav = favorites.includes(item.id);
+        return `
+          <article class="bg-white rounded-2xl overflow-hidden shadow-md border border-ink/10 flex flex-col card-hover">
+            <!-- SVG 漸層視覺封面 -->
+            <div class="relative h-44 bg-gradient-to-br ${item.gradient} flex items-center justify-center p-6">
+              <div class="transform transition-transform duration-500 hover:scale-110">
+                ${item.icon}
+              </div>
+              <!-- 分類與區域標籤 -->
+              <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-1 rounded-full bg-paper/90 backdrop-blur-sm text-ink text-xs font-bold shadow-sm">${item.district}</span>
+                <span class="px-2.5 py-1 rounded-full bg-ink/40 backdrop-blur-sm text-paper text-xs font-medium">${item.category}</span>
+              </div>
+              <!-- 收藏愛心按鈕 -->
+              <button onclick="toggleFavorite('${item.id}', this)" 
+                class="absolute top-3 right-3 w-9 h-9 rounded-full bg-paper/90 hover:bg-white shadow-md flex items-center justify-center transition-all"
+                title="${isFav ? '從清單移除' : '收藏到我的清單'}" aria-label="收藏景點">
+                <svg class="w-5 h-5 ${isFav ? 'text-brick fill-brick' : 'text-inkMuted fill-none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                </svg>
+              </button>
+            </div>
+
+            <!-- 卡片內容 -->
+            <div class="p-5 flex-grow flex flex-col">
+              <h3 class="font-serif text-xl font-bold text-ink mb-2 leading-snug">${item.name}</h3>
+              <p class="text-sm text-inkMuted leading-relaxed mb-4 flex-grow">${item.highlight}</p>
+              
+              <div class="space-y-2 pt-3 border-t border-ink/10 text-xs text-ink/80">
+                <div class="flex items-start gap-2">
+                  <svg class="w-4 h-4 text-brick shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                  </svg>
+                  <span><strong class="text-ink">開放：</strong>${item.hours}</span>
+                </div>
+                <div class="flex items-start gap-2">
+                  <svg class="w-4 h-4 text-amberGold shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"/>
+                  </svg>
+                  <span><strong class="text-ink">門票：</strong>${item.ticket}</span>
+                </div>
+                <div class="flex items-start gap-2">
+                  <svg class="w-4 h-4 text-inkMuted shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                  </svg>
+                  <span>${item.address}</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // 渲染收藏清單抽屜
+    function renderFavDrawer() {
+      if (favorites.length === 0) {
+        favListContainer.innerHTML = `
+          <div class="text-center py-12">
+            <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-sand flex items-center justify-center text-inkMuted/60">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+              </svg>
+            </div>
+            <p class="font-bold text-ink mb-1">尚未收藏任何景點</p>
+            <p class="text-xs text-inkMuted">點擊景點卡片右上角的愛心，即可建立您的臺南慢遊清單！</p>
+          </div>
+        `;
+        return;
+      }
+
+      const favItems = favorites.map(id => attractionsData.find(a => a.id === id)).filter(Boolean);
+      favListContainer.innerHTML = favItems.map(item => `
+        <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-white border border-ink/10 shadow-sm">
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br ${item.gradient} flex items-center justify-center shrink-0">
+            <div class="scale-50">${item.icon}</div>
+          </div>
+          <div class="flex-grow min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="font-serif font-bold text-ink text-sm truncate">${item.name}</h4>
+              <button onclick="toggleFavorite('${item.id}')" class="text-xs text-brick hover:text-brickDark font-medium shrink-0 px-2 py-1 rounded-lg hover:bg-brick/10 transition-colors">
+                移除
+              </button>
+            </div>
+            <p class="text-xs text-inkMuted mt-0.5">${item.district}・${item.category}</p>
+            <p class="text-xs text-ink/70 mt-1 truncate">${item.hours}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // 抽屜開關控制
+    function openDrawer() {
+      renderFavDrawer();
+      favDrawerOverlay.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        favDrawerOverlay.classList.remove('opacity-0');
+        favDrawerPanel.classList.remove('translate-x-full');
+      });
+    }
+
+    function closeDrawer() {
+      favDrawerOverlay.classList.add('opacity-0');
+      favDrawerPanel.classList.add('translate-x-full');
+      setTimeout(() => {
+        favDrawerOverlay.classList.add('hidden');
+      }, 300);
+    }
+
+    // 渲染一日遊路線
+    function renderRoute(routeKey) {
+      const route = routesData[routeKey];
+      if (!route) return;
+      routeContent.innerHTML = `
+        <div class="mb-4">
+          <span class="inline-block px-3 py-1 rounded-full bg-amberGold/20 text-[#8A5E14] text-xs font-bold">${route.badge}</span>
+        </div>
+        <ol class="relative border-l-2 border-brick/20 ml-3 space-y-5">
+          ${route.stops.map(stop => `
+            <li class="ml-6">
+              <span class="absolute -left-2.5 flex items-center justify-center w-5 h-5 bg-brick rounded-full ring-4 ring-white">
+                <span class="w-1.5 h-1.5 bg-paper rounded-full"></span>
+              </span>
+              <div class="flex items-baseline gap-2 mb-0.5">
+                <span class="text-xs font-bold text-brick uppercase tracking-wide">${stop.time}</span>
+                <h4 class="font-serif font-bold text-ink text-base">${stop.title}</h4>
+              </div>
+              <p class="text-sm text-inkMuted leading-relaxed">${stop.desc}</p>
+            </li>
+          `).join('')}
+        </ol>
+      `;
+    }
+
+    // 事件監聽綁定
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-brick', 'text-paper', 'shadow-sm');
+          b.classList.add('bg-sand', 'text-ink');
+        });
+        btn.classList.add('bg-brick', 'text-paper', 'shadow-sm');
+        btn.classList.remove('bg-sand', 'text-ink');
+        currentCategory = btn.dataset.category;
+        renderAttractions();
+      });
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderAttractions();
+    });
+
+    resetSearchBtn.addEventListener('click', () => {
+      searchQuery = '';
+      searchInput.value = '';
+      currentCategory = 'all';
+      filterBtns.forEach(b => {
+        if (b.dataset.category === 'all') {
+          b.classList.add('bg-brick', 'text-paper', 'shadow-sm');
+          b.classList.remove('bg-sand', 'text-ink');
+        } else {
+          b.classList.remove('bg-brick', 'text-paper', 'shadow-sm');
+          b.classList.add('bg-sand', 'text-ink');
+        }
+      });
+      renderAttractions();
+    });
+
+    routeTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        routeTabs.forEach(t => {
+          t.classList.remove('bg-brick', 'text-paper', 'font-bold');
+          t.classList.add('bg-sand', 'text-ink', 'font-medium');
+        });
+        tab.classList.add('bg-brick', 'text-paper', 'font-bold');
+        tab.classList.remove('bg-sand', 'text-ink', 'font-medium');
+        renderRoute(tab.dataset.route);
+      });
+    });
+
+    document.getElementById('headerFavBtn').addEventListener('click', openDrawer);
+    document.getElementById('floatingFavBtn').addEventListener('click', openDrawer);
+    document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+    favDrawerOverlay.addEventListener('click', (e) => {
+      if (e.target === favDrawerOverlay) closeDrawer();
+    });
+    clearAllFavBtn.addEventListener('click', () => {
+      favorites = [];
+      saveFavorites();
+      renderAttractions();
+      renderFavDrawer();
+    });
+
+    // 初始化頁面
+    updateFavCounts();
+    renderAttractions();
+    renderRoute('classic');
+  </script>
+</body>
+</html>
